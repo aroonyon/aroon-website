@@ -109,17 +109,26 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;font:600 16px/1.4 var(--font-body);text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:background-color .15s var(--ease),color .15s var(--ease),box-shadow .15s var(--ease),transform .12s var(--ease)}
 .btn:active{transform:scale(.98)}
+.btn{position:relative;isolation:isolate;overflow:hidden}
+.btn > *{position:relative}
+.btn::before{content:"";position:absolute;top:0;bottom:0;left:-20%;width:140%;z-index:-1;transform:skewX(-15deg) translateX(-105%);transition:transform .35s var(--ease)}
+.btn:hover::before{transform:skewX(-15deg) translateX(0)}
 .btn svg{width:18px;height:18px;flex:none}
 .btn-line{background:var(--line-button);color:#FFFFFF;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c))}
-.btn-line:hover{background:var(--line-hover);color:#FFFFFF}
+.btn-line::before{background:var(--line-hover)}
+.btn-line:hover{color:#FFFFFF}
 .btn-line:focus-visible{clip-path:none}
 .btn-ghost{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line-strong)}
+.btn-ghost::before{background:var(--sunken)}
 .btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
+.mbar .btn::before{display:none}
 .btn-lg{min-height:56px;padding:0 28px;font-size:18px}
 .btn-sm{min-height:40px;padding:0 16px;font-size:15px;--c:8px}
 
 /* ---------- top bar ---------- */
 .top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.rpm{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none}
+.rpm i{display:block;height:100%;background:var(--orange);transform-origin:left;transform:scaleX(var(--s,0))}
 .top .wrap{display:flex;align-items:center;gap:24px;min-height:68px}
 .top .logo{width:236px;line-height:0;flex:none}
 .top .logo svg{width:100%;height:auto;display:block}
@@ -139,11 +148,13 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 .hero .lead{font-size:19px;line-height:1.7;color:var(--ink-2);max-width:32rem}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .hero .cta-note{margin-top:12px;font-size:14px;color:var(--ink-3)}
-.proof{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
-.proof div{display:grid;gap:2px}
-.proof .num{font-size:28px;line-height:1.1}
+/* timing-tower proof */
+.proof{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px;margin-top:40px}
+.proof div{position:relative;display:grid;gap:2px;padding:12px 28px 12px 22px;background:var(--raised)}
+.proof div::before{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:4px;background:var(--orange);transform:skewX(-15deg)}
+.proof small{font-size:13px;line-height:1.4;color:var(--ink-3)}
+.proof .num{font-size:30px;line-height:1.15;white-space:nowrap}
 .proof .num em{font-style:normal;color:var(--orange)}
-.proof span{font-size:14px;color:var(--ink-3)}
 .hero-photo{position:relative;margin:0}
 .hero-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;clip-path:polygon(0 0,calc(100% - 40px) 0,100% 40px,100% 100%,0 100%)}
 .hero-photo figcaption{margin-top:12px;font-size:14px;color:var(--ink-3)}
@@ -151,7 +162,14 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 /* ---------- how it works ---------- */
 .how{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:start}
 .how .sec-head{margin:0}
-.steps{list-style:none;margin:0;padding:0;display:grid;counter-reset:s}
+.steps{list-style:none;margin:0;padding:0 0 0 32px;display:grid;counter-reset:s;position:relative}
+.steps::before,.steps::after{content:"";position:absolute;left:4px;top:0;bottom:0;width:2px;background:var(--line)}
+.steps::after{background:var(--orange);transform-origin:top;transform:scaleY(var(--p,1))}
+.steps li{position:relative}
+.steps li b::before{content:"";position:absolute;left:-33px;top:28px;width:10px;height:10px;background:var(--orange);transform:skewX(-15deg);transition:background-color .3s var(--ease)}
+.steps.track li::before{transition:color .3s var(--ease)}
+.steps.track li:not(.on)::before{color:#B9BABD}
+.steps.track li:not(.on) b::before{background:#D9D9D6}
 .steps li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 16px;padding:20px 0;border-top:1px solid var(--line)}
 .steps li:last-child{border-bottom:1px solid var(--line)}
 .steps li::before{content:counter(s,decimal-leading-zero);grid-row:1 / span 2;font-family:var(--font-num);font-weight:600;font-size:24px;line-height:1.3;color:var(--orange-ink)}
@@ -264,9 +282,11 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
   .hero .lead{font-size:17px}
   .hero .cta{margin-top:24px}
   .hero .cta .btn{width:100%}
-  .proof{gap:12px 24px;margin-top:28px;padding-top:20px}
-  .proof .num{font-size:24px}
-  .proof span{font-size:13px}
+  .proof{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:28px}
+  .proof div{padding:10px 8px 10px 18px}
+  .proof div::before{left:5px}
+  .proof .num{font-size:22px}
+  .proof small{font-size:12px}
   .hero-photo img{aspect-ratio:16/10;clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,0 100%)}
   .steps li{grid-template-columns:44px minmax(0,1fr);padding:16px 0}
   .steps li::before{font-size:20px}
@@ -305,6 +325,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
       <a class="btn btn-line btn-sm" href="https://lin.ee/pWKsWKY"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg><span>ส่งรูปทาง LINE</span></a>
     </div>
   </div>
+  <div class="rpm" aria-hidden="true"><i></i></div>
 </header>
 
 <main id="main">
@@ -320,9 +341,9 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
     </div>
     <p class="cta-note">ช่างตอบจันทร์–เสาร์ 08:30–17:30 น. ตรวจรถฟรี ตรวจแล้วไม่ซ่อมก็ไม่เสียเงิน</p>
     <div class="proof">
-      <div><b class="num">2,400<em>+</em></b><span>คันที่ผ่านมือช่าง</span></div>
-      <div><b class="num">23 ปี</b><span>ดูแลรถคนสะเดา</span></div>
-      <div><b class="num">ฟรี</b><span>ส่งรูปให้ช่างดู</span></div>
+      <div><small>คันที่ผ่านมือช่าง</small><b class="num"><span data-tick="2400">2,400</span><em>+</em></b></div>
+      <div><small>ดูแลรถคนสะเดา</small><b class="num"><span data-tick="23">23</span> ปี</b></div>
+      <div><small>ส่งรูปให้ช่างดู</small><b class="num">ฟรี</b></div>
     </div>
   </div>
   <figure class="hero-photo">
@@ -864,6 +885,49 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
   }, 1500);
 })();
 
+</script>
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
+
+  /* timing-tower count-up, once on load */
+  if (!reduce) document.querySelectorAll('[data-tick]').forEach(function (el, i) {
+    var end = +el.getAttribute('data-tick'), t0 = null, dur = 900;
+    el.textContent = '0';
+    setTimeout(function () {
+      requestAnimationFrame(function step(now) {
+        if (t0 === null) t0 = now;
+        var p = Math.min(1, (now - t0) / dur);
+        el.textContent = Math.round(end * ease(p)).toLocaleString('en-US');
+        if (p < 1) requestAnimationFrame(step);
+      });
+    }, 250 + i * 120);
+  });
+
+  /* rev gauge under the top bar + pit-stop track on the steps */
+  var bar = document.querySelector('.rpm i');
+  var steps = document.querySelector('.steps');
+  var items = steps ? steps.querySelectorAll('li') : [];
+  if (steps) steps.classList.add('track');
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var doc = document.documentElement, vh = window.innerHeight;
+    var max = doc.scrollHeight - vh;
+    if (bar) bar.style.setProperty('--s', max > 0 ? Math.min(1, window.scrollY / max) : 0);
+    if (steps) {
+      var r = steps.getBoundingClientRect(), line = vh * 0.62;
+      steps.style.setProperty('--p', Math.max(0, Math.min(1, (line - r.top) / r.height)));
+      for (var k = 0; k < items.length; k++) items[k].classList.toggle('on', items[k].getBoundingClientRect().top + 24 < line);
+    }
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+})();
 </script>
 </body>
 </html>
