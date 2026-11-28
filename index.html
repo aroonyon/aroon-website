@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preload" href="/assets/shop-front.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="assets/shop-front.webp" as="image" type="image/webp" fetchpriority="high">
 <!-- Google tag (gtag.js) -->
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -46,6 +46,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="AROON อรุณยนตรกิจ · อู่ซ่อมรถ สะเดา – รู้ราคาก่อนซ่อม">
 <meta property="og:description" content="ส่งรูปอาการทาง LINE ให้ช่างดูก่อน แจ้งราคาเป็นรายการก่อนลงมือทุกครั้ง">
+<link rel="preload" href="assets/fonts/kanit-thai-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/kanit-thai-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://aroonyontrakit.vercel.app/">
 <meta property="og:url" content="https://aroonyontrakit.vercel.app/">
 <meta property="og:site_name" content="AROON">
@@ -56,15 +58,13 @@
 <meta property="og:image:alt" content="หน้าร้านอรุณยนตรกิจ อู่ซ่อมรถ อ.สะเดา">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://aroonyontrakit.vercel.app/og-image.jpg">
-<link rel="preload" href="/assets/fonts/anuphan-400.81eafe37.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/anuphan-600.524424c7.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/saira-600.27e3fcc8.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:'Prompt';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/prompt-600.dc86d909.woff2) format('woff2')}
-@font-face{font-family:'Prompt';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/prompt-700.3a576ec8.woff2) format('woff2')}
-@font-face{font-family:'Anuphan';font-style:normal;font-weight:400;font-display:optional;src:url(/assets/fonts/anuphan-400.81eafe37.woff2) format('woff2')}
-@font-face{font-family:'Anuphan';font-style:normal;font-weight:600;font-display:optional;src:url(/assets/fonts/anuphan-600.524424c7.woff2) format('woff2')}
-@font-face{font-family:'Saira';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/saira-600.27e3fcc8.woff2) format('woff2')}
-@font-face{font-family:'Saira';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/saira-700.c475dc10.woff2) format('woff2')}</style>
+<style>@font-face{font-family:'Kanit';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/kanit-thai-400.woff2) format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Kanit';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/kanit-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Kanit';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/kanit-thai-500.woff2) format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Kanit';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/kanit-latin-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Kanit';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/kanit-thai-600.woff2) format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Kanit';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/kanit-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Saira';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/saira-600.27e3fcc8.woff2) format('woff2')}</style>
 
 <style>
 /* ===== AROON · อรุณยนตรกิจ — light, quiet chrome, one accent ===== */
@@ -75,8 +75,8 @@
   --orange:#FF6A13;--orange-ink:#C2410C;--orange-soft:#FFF1E8;
   --line-button:#049A40;--line-hover:#038A39;
   --ok:#0F7A3D;--ok-soft:#DDF5E6;
-  --font-body:"Anuphan","Noto Sans Thai","Leelawadee UI","Thonburi",sans-serif;
-  --font-num:"Saira","Anuphan",sans-serif;
+  --font-body:"Kanit","Leelawadee UI",sans-serif;
+  --font-num:"Saira","Kanit",sans-serif;
   --ease:cubic-bezier(.22,1,.36,1);
   --c:12px;
   --max:1200px;--pad:80px;
@@ -148,27 +148,15 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 .hero-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;clip-path:polygon(0 0,calc(100% - 40px) 0,100% 40px,100% 100%,0 100%)}
 .hero-photo figcaption{margin-top:12px;font-size:14px;color:var(--ink-3)}
 
-/* ---------- how it works + real quote ---------- */
-.how{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:64px;align-items:start}
+/* ---------- how it works ---------- */
+.how{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:start}
+.how .sec-head{margin:0}
 .steps{list-style:none;margin:0;padding:0;display:grid;counter-reset:s}
 .steps li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 16px;padding:20px 0;border-top:1px solid var(--line)}
 .steps li:last-child{border-bottom:1px solid var(--line)}
 .steps li::before{content:counter(s,decimal-leading-zero);grid-row:1 / span 2;font-family:var(--font-num);font-weight:600;font-size:24px;line-height:1.3;color:var(--orange-ink)}
 .steps b{font-size:19px;font-weight:600;line-height:1.45}
 .steps span{font-size:16px;color:var(--ink-2)}
-.quote{position:sticky;top:96px;margin:0;background:var(--bg);border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px rgba(11,11,12,.06);padding:28px}
-.quote-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:16px;border-bottom:2px solid var(--ink)}
-.quote-h b{font-size:18px}
-.quote-h span{font-size:13px;color:var(--ink-3)}
-.quote table{width:100%;border-collapse:collapse;font-size:15px}
-.quote th{text-align:left;font-weight:600;font-size:13px;color:var(--ink-3);padding:16px 0 4px}
-.quote th:last-child,.quote td:last-child{text-align:right;white-space:nowrap}
-.quote td{padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink)}
-.quote td:last-child{font-family:var(--font-num);font-weight:600;font-variant-numeric:tabular-nums}
-.quote tfoot td{border:0;border-top:2px solid var(--ink);padding-top:16px;font-size:17px;font-weight:600}
-.quote tfoot td:last-child{font-size:28px;line-height:1.1}
-.quote tfoot td:last-child span{box-shadow:inset 0 -4px 0 var(--orange)}
-.quote figcaption{margin-top:16px;font-size:13px;line-height:1.6;color:var(--ink-3)}
 
 /* ---------- reviews ---------- */
 .rev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
@@ -254,8 +242,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
   .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;padding-block:56px 64px}
   .hero-photo img{aspect-ratio:3/4}
   .how,.ff,.visit{grid-template-columns:minmax(0,1fr);gap:40px}
-  .quote{position:static;max-width:520px}
-  .svc{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .svc{grid-template-columns:repeat(2,minmax(0,1fr))}
   .promise{grid-template-columns:minmax(0,1fr);gap:20px}
   .brands{flex-direction:column;align-items:flex-start;gap:20px}
   .top-tel{display:none}
@@ -285,9 +272,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
   .steps li::before{font-size:20px}
   .steps b{font-size:17px}
   .steps span{font-size:15px}
-  .quote{padding:20px}
-  .quote tfoot td:last-child{font-size:24px}
-  .rev{grid-template-columns:minmax(0,1fr);gap:28px}
+      .rev{grid-template-columns:minmax(0,1fr);gap:28px}
   .grev-head{flex-direction:column;align-items:flex-start;gap:4px;margin-top:40px}
   .svc li{padding:16px}
   .svc h3{font-size:16px;margin-top:4px}
@@ -341,45 +326,25 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
     </div>
   </div>
   <figure class="hero-photo">
-    <img src="/assets/shop-front.webp" width="435" height="326" fetchpriority="high" alt="หน้าร้านอรุณยนตรกิจ ริมถนนกาญจนวนิช อ.สะเดา">
+    <img src="assets/shop-front.webp" width="435" height="326" fetchpriority="high" alt="หน้าร้านอรุณยนตรกิจ ริมถนนกาญจนวนิช อ.สะเดา">
     <figcaption>หน้าร้าน ริมถนนกาญจนวนิช อ.สะเดา</figcaption>
   </figure>
 </section>
 
-<!-- HOW IT WORKS + real quote -->
+<!-- HOW IT WORKS -->
 <section class="sec" id="how">
   <div class="wrap how">
-    <div>
-      <div class="sec-head">
-        <h2>ฝั่งคุณทำแค่นี้ <span style="white-space:nowrap">ที่เหลือช่างจัดการ</span></h2>
+    <div class="sec-head">
+        <h2><span style="white-space:nowrap">ฝั่งคุณทำแค่นี้</span><br><span style="white-space:nowrap">ที่เหลือช่างจัดการ</span></h2>
         <p>ไม่ต้องจองคิว ไม่ต้องเดาราคา ทุกขั้นคุยกันผ่าน LINE</p>
-      </div>
-      <ol class="steps">
+    </div>
+    <ol class="steps">
         <li><b>ส่งรูปหรือคลิปอาการ</b><span>ส่งทาง LINE ใช้เวลาไม่ถึง 2 นาที ช่างดูให้ฟรี</span></li>
         <li><b>นำรถเข้าร้าน</b><span>ไม่ต้องจองคิว ทักบอกก่อนจะรอน้อยลง</span></li>
         <li><b>อ่านใบราคาใน LINE</b><span>แยกค่าอะไหล่กับค่าแรงทุกรายการ บอกยี่ห้ออะไหล่</span></li>
         <li><b>คุณตอบ “ทำ”</b><span>เลือกทำบางรายการได้ งานทั่วไปเสร็จในวันเดียว</span></li>
         <li><b>รับรถ</b><span>จ่ายตามใบราคา พร้อมดูอะไหล่เก่าที่เปลี่ยนออก</span></li>
-      </ol>
-    </div>
-    <figure class="quote" data-rv>
-      <div class="quote-h"><b>ใบราคา</b><span>30 ก.ย. 2569 · กระบะดีเซล · 269,429 กม.</span></div>
-      <table>
-        <tbody>
-          <tr><th>อะไหล่</th><th>฿2,940</th></tr>
-          <tr><td>ก้ามเบรกหลัง Girling ซ้าย/ขวา</td><td>฿1,880</td></tr>
-          <tr><td>กรองโซล่าแท้</td><td>฿780</td></tr>
-          <tr><td>กรองดักน้ำ</td><td>฿280</td></tr>
-        
-          <tr><th>ค่าแรง</th><th>฿1,600</th></tr>
-          <tr><td>เจียร์ดรัมเบรกหลัง ซ้าย/ขวา</td><td>฿800</td></tr>
-          <tr><td>ถอดประกอบ เปลี่ยนก้ามเบรกหลัง</td><td>฿600</td></tr>
-          <tr><td>ล้างวาล์วกรอง + เปลี่ยนกรองโซล่า</td><td>฿200</td></tr>
-        </tbody>
-        <tfoot><tr><td>รวม</td><td><span>฿4,540</span></td></tr></tfoot>
-      </table>
-      <figcaption>ใบราคาจริงจากระบบใบงานของร้าน ลูกค้าเห็นก่อนเราเริ่มงาน ราคารถคุณขึ้นกับรุ่นรถและสิ่งที่ต้องทำจริง</figcaption>
-    </figure>
+    </ol>
   </div>
 </section>
 
@@ -400,12 +365,12 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
     <div class="grev-head"><h3>รีวิวบน Google</h3><a href="https://maps.app.goo.gl/bZSdhCEzq9GPLfnf7" target="_blank" rel="noopener">อ่านรีวิวทั้งหมดบน Google Maps</a></div>
     <div class="rev">
       <figure class="grev" data-rv>
-        <figcaption class="grev-who"><img src="/assets/avatar-maem.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span><b>แหม่ม สะเดา</b><small>รีวิวบน Google</small></span></figcaption>
+        <figcaption class="grev-who"><img src="assets/avatar-maem.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span><b>แหม่ม สะเดา</b><small>รีวิวบน Google</small></span></figcaption>
         <div class="stars" role="img" aria-label="5 ดาวจาก 5">★★★★★</div>
         <blockquote>ช่างดูแลดีมากๆๆๆ อธิบายดีมาก แก้ปัญหาจบ แหม่มไปมาหลายที่ ที่ชอบเจ้านี้คือ จริงใจ ตรงไปตรงมา อันนี้ควรเปลี่ยน อันนี้ยังไม่ต้องเปลี่ยนก่อนก็ได้ ไปร้านอื่นคือเชียกันอย่างเดียว เป็นลูกค้ากันยาวๆเลยค่ะ</blockquote>
       </figure>
       <figure class="grev" data-rv style="--d:.06s">
-        <figcaption class="grev-who"><img src="/assets/avatar-tum.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span><b>Tum Kitisak</b><small>รีวิวบน Google</small></span></figcaption>
+        <figcaption class="grev-who"><img src="assets/avatar-tum.webp" alt="" width="40" height="40" loading="lazy" decoding="async"><span><b>Tum Kitisak</b><small>รีวิวบน Google</small></span></figcaption>
         <div class="stars" role="img" aria-label="5 ดาวจาก 5">★★★★★</div>
         <blockquote>วันนี้มาเปลี่ยนยางรถยนต์ ช่างจริงใจ อธิบายดีมากครับ ส่วนตัวเปลี่ยนที่หาดใหญ่มาหลายที่แล้ว แนะนำที่นี่เลยครับ</blockquote>
       </figure>
@@ -423,7 +388,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3"/><path d="M3 12h18"/></svg><b>คืนอะไหล่เก่าทุกชิ้น</b><span>รับรถพร้อมดูอะไหล่ที่เปลี่ยนออก</span></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><b>รับประกันงานที่ทำกับร้าน</b><span>ระยะรับประกันขึ้นกับแต่ละงาน ช่างแจ้งไว้ในใบราคา</span></div>
     </div>
-    <div class="brands"><p>แบรนด์อะไหล่ที่เราเลือกใช้</p><ul><li><img src="/assets/brands/shell.webp" alt="Shell" width="43" height="40" loading="lazy" decoding="async"></li><li><img src="/assets/brands/maxxis.webp" alt="Maxxis" width="244" height="40" loading="lazy" decoding="async"></li><li><img src="/assets/brands/monroe.webp" alt="Monroe" width="157" height="40" loading="lazy" decoding="async"></li><li><img src="/assets/brands/giti.webp" alt="Giti" width="182" height="40" loading="lazy" decoding="async"></li><li><img src="/assets/brands/trw.webp" alt="TRW" width="85" height="40" loading="lazy" decoding="async"></li><li><img src="/assets/brands/gs-battery.webp" alt="GS Battery" width="40" height="40" loading="lazy" decoding="async"></li><li><img src="/assets/brands/speedmate.webp" alt="SpeedMate" width="250" height="40" loading="lazy" decoding="async"></li><li><img src="/assets/brands/delphi.webp" alt="Delphi" width="107" height="40" loading="lazy" decoding="async"></li></ul></div>
+    <div class="brands"><p>แบรนด์อะไหล่ที่เราเลือกใช้</p><ul><li><img src="assets/brands/shell.webp" alt="Shell" width="43" height="40" loading="lazy" decoding="async"></li><li><img src="assets/brands/maxxis.webp" alt="Maxxis" width="244" height="40" loading="lazy" decoding="async"></li><li><img src="assets/brands/monroe.webp" alt="Monroe" width="157" height="40" loading="lazy" decoding="async"></li><li><img src="assets/brands/giti.webp" alt="Giti" width="182" height="40" loading="lazy" decoding="async"></li><li><img src="assets/brands/trw.webp" alt="TRW" width="85" height="40" loading="lazy" decoding="async"></li><li><img src="assets/brands/gs-battery.webp" alt="GS Battery" width="40" height="40" loading="lazy" decoding="async"></li><li><img src="assets/brands/speedmate.webp" alt="SpeedMate" width="250" height="40" loading="lazy" decoding="async"></li><li><img src="assets/brands/delphi.webp" alt="Delphi" width="107" height="40" loading="lazy" decoding="async"></li></ul></div>
   </div>
 </section>
 
@@ -462,7 +427,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 
 <footer class="foot">
   <div class="wrap">
-    <img src="/assets/logo-stacked-dark.svg" alt="อรุณยนตรกิจ AROON Auto Service" width="1000" height="369" loading="lazy" decoding="async">
+    <img src="assets/logo-stacked-dark.svg" alt="อรุณยนตรกิจ AROON Auto Service" width="1000" height="369" loading="lazy" decoding="async">
     <nav aria-label="ติดต่อ"><a href="tel:0815995121">โทร 081 599 5121</a><a href="https://lin.ee/pWKsWKY">LINE</a><a href="https://www.facebook.com/aroonyontrakit1">Facebook</a><a href="https://maps.app.goo.gl/bZSdhCEzq9GPLfnf7" target="_blank" rel="noopener">Google Maps</a></nav>
     <small>อรุณยนตรกิจ · อู่ซ่อมรถ อ.สะเดา จ.สงขลา</small>
   </div>
